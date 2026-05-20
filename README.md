@@ -395,3 +395,33 @@ df.groupby("task_id")["response_time"].describe()
 ```
 
 > **Note:** `*.ipynb` files are tracked in this repository. Do not commit notebooks that contain large embedded outputs — clear cell outputs before committing (`Kernel → Restart & Clear Output`).
+
+
+## 6.0 — Google Colab Notebook Workflow
+
+To run quick experiments without local setup, you can use Google Colab:
+
+1. Open [Google Colab](https://colab.research.google.com/).
+2. Create a new notebook and run:
+
+```python
+!git clone https://github.com/Alegarciy/Earliest-Deadline-First-and-Dealine-Monotonic-Simulator.git
+%cd Earliest-Deadline-First-and-Dealine-Monotonic-Simulator
+!pip install -r requirements.txt
+```
+
+3. Execute a sample simulation:
+
+```python
+!python main.py --taskset taskset_files/automotive/0.50-util/automotive_0.csv --log-dir logs/colab_run
+```
+
+4. Load logs in the notebook:
+
+```python
+from analysis.log_loader import load_logs
+logs = load_logs('logs/colab_run', algorithm='DM')
+len(logs['all_jobs'])
+```
+
+This workflow makes it easier to share reproducible experiment notebooks with teammates.
